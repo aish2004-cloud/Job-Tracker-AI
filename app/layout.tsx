@@ -1,4 +1,3 @@
-import './globals.css'
 import { getServerSession } from 'next-auth'
 import { authOptions } from './lib/authOptions'
 import SessionProvider from './components/SessionProvider'
@@ -8,7 +7,7 @@ export const metadata = {
   description: 'Track your job applications with AI insights',
 }
 
-export default async function RootLayout({ children }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await getServerSession(authOptions)
 
   return (

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/authOptions'
-import connectDB from '@/lib/mongodb'
-import Application from '@/models/Application'
+import { authOptions } from '../../lib/authOptions'
+import connectDB from '../../lib/mongodb'
+import Application from '../../models/Application'
 import nodemailer from 'nodemailer'
 
 const transporter = nodemailer.createTransport({

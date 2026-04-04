@@ -16,14 +16,13 @@ export const authOptions = {
         }
 
         await connectDB()
-        const user = await User.findOne({ email: credentials.email }).select('+password')
+        const user = await User.findOne({ email: credentials.email })
 
         if (!user) {
           throw new Error('No user found with this email')
         }
 
         const isPasswordValid = await user.comparePassword(credentials.password)
-        console.log('Password valid:', isPasswordValid)
 
         if (!isPasswordValid) {
           throw new Error('Invalid password')
@@ -55,7 +54,7 @@ export const authOptions = {
     signIn: '/login',
   },
   session: {
-    strategy: 'jwt',
+    strategy: /** @type {const} */ ('jwt')
   },
   secret: process.env.NEXTAUTH_SECRET,
 }
